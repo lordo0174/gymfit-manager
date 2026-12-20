@@ -1,0 +1,16 @@
+#!/bin/sh
+# Lanzador de GymFit Manager (lo instala el paquete DEB en /usr/bin/gymfit-manager).
+# Opciones de la JVM: /etc/gymfit-manager/gymfit.conf (fichero de configuración del paquete).
+
+JAR=/opt/gymfit-manager/gymfit-manager.jar
+JAVA_OPTS="-Xmx512m"
+[ -r /etc/gymfit-manager/gymfit.conf ] && . /etc/gymfit-manager/gymfit.conf
+
+if [ -n "$JAVA_HOME" ] && [ -x "$JAVA_HOME/bin/java" ]; then
+    JAVA="$JAVA_HOME/bin/java"
+else
+    JAVA=java
+fi
+
+# shellcheck disable=SC2086
+exec "$JAVA" $JAVA_OPTS -jar "$JAR" "$@"

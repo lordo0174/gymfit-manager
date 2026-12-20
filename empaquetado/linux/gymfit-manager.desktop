@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=GymFit Manager
+GenericName=Alta de socios
+Comment=Alta de socios para la recepción de los gimnasios GymFit
+Exec=gymfit-manager
+Icon=gymfit-manager
+Terminal=false
+Categories=Office;
+Keywords=gimnasio;socios;gymfit;

@@ -1,0 +1,98 @@
+# 1. Instalar con dpkg -i (avisa de que faltan las dependencias: Java 21 y GTK 3)
+$ dpkg -i dist/gymfit-manager_3.0-1_amd64.deb
+Selecting previously unselected package gymfit-manager.
+Preparing to unpack .../gymfit-manager_3.0-1_amd64.deb ...
+Unpacking gymfit-manager (3.0-1) ...
+dpkg: dependency problems prevent configuration of gymfit-manager:
+ gymfit-manager depends on openjdk-21-jre | java21-runtime; however:
+ gymfit-manager depends on libgtk-3-0t64 | libgtk-3-0; however:
+dpkg: error processing package gymfit-manager (--install):
+ dependency problems - leaving unconfigured
+Errors were encountered while processing:
+ gymfit-manager
+
+# 2. apt-get -f install descarga las dependencias que faltan y termina la instalación
+$ apt-get install -f -y
+Correcting dependencies... Done
+The following additional packages will be installed:
+Suggested packages:
+Recommended packages:
+The following NEW packages will be installed:
+0 upgraded, 77 newly installed, 0 to remove and 4 not upgraded.
+1 not fully installed or removed.
+Need to get 68.3 MB of archives.
+After this operation, 308 MB of additional disk space will be used.
+Setting up gymfit-manager (3.0-1) ...
+
+$ dpkg -l gymfit-manager | tail -1
+ii  gymfit-manager 3.0-1        amd64        GymFit Manager: alta de socios para la recepción de los gimnasios GymFit.
+
+$ dpkg -L gymfit-manager | grep -v '/$'
+/.
+/etc
+/etc/gymfit-manager
+/etc/gymfit-manager/gymfit.conf
+/opt
+/opt/gymfit-manager
+/opt/gymfit-manager/gymfit-manager.jar
+/usr
+/usr/bin
+/usr/bin/gymfit-manager
+/usr/share
+/usr/share/applications
+/usr/share/applications/gymfit-manager.desktop
+/usr/share/doc
+/usr/share/doc/gymfit-manager
+/usr/share/doc/gymfit-manager/copyright
+/usr/share/pixmaps
+/usr/share/pixmaps/gymfit-manager.png
+
+# 3. Arrancar GymFit Manager (pantalla virtual Xvfb) y capturarlo
+$ gymfit-manager &
+Captura de la ventana guardada: (1100, 720)
+$ ps -o pid,args -C java
+ 4728 java -Xmx512m -Dfile.encoding=UTF-8 -jar /opt/gymfit-manager/gymfit-manager.jar
+
+# 4. Desinstalar con apt-get remove: borra el programa pero conserva /etc/gymfit-manager (estado rc)
+$ apt-get remove -y gymfit-manager
+The following packages were automatically installed and are no longer required:
+The following packages will be REMOVED:
+  gymfit-manager
+0 upgraded, 0 newly installed, 1 to remove and 4 not upgraded.
+After this operation, 11.1 MB disk space will be freed.
+Removing gymfit-manager (3.0-1) ...
+
+$ dpkg -l gymfit-manager | tail -1
+rc  gymfit-manager 3.0-1        amd64        GymFit Manager: alta de socios para la recepción de los gimnasios GymFit.
+
+$ ls /etc/gymfit-manager /opt/gymfit-manager
+ls: cannot access '/opt/gymfit-manager': No such file or directory
+/etc/gymfit-manager:
+gymfit.conf
+
+# 5. Purgar con apt-get purge: borra también la configuración
+$ apt-get purge -y gymfit-manager
+The following packages were automatically installed and are no longer required:
+The following packages will be REMOVED:
+  gymfit-manager*
+0 upgraded, 0 newly installed, 1 to remove and 4 not upgraded.
+After this operation, 0 B of additional disk space will be used.
+Purging configuration files for gymfit-manager (3.0-1) ...
+
+$ dpkg -l gymfit-manager
+dpkg-query: no packages found matching gymfit-manager
+
+$ ls /etc/gymfit-manager
+ls: cannot access '/etc/gymfit-manager': No such file or directory
+
+# 6. Limpiar con apt-get clean: vacía la caché de paquetes descargados
+$ ls /var/cache/apt/archives/*.deb | wc -l; du -sh /var/cache/apt/archives
+231
+161M	/var/cache/apt/archives
+
+$ apt-get clean
+
+$ ls /var/cache/apt/archives/*.deb 2>/dev/null | wc -l; du -sh /var/cache/apt/archives
+0
+32K	/var/cache/apt/archives
+
