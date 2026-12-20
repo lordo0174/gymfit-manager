@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Configuración de Launch4j 3.50 para GymFit Manager.
+  Se abre con launch4j.exe (File > Open) o se construye desde la consola:
+      launch4jc.exe empaquetado\launch4j\gymfit-launch4j.xml
+  Las rutas de <outfile> e <icon> son relativas a este fichero.
+-->
+<launch4jConfig>
+  <!-- Pestaña Basic -->
+  <!-- Carpeta de salida: dist\windows (el .exe queda junto al JAR firmado y al runtime) -->
+  <outfile>..\..\dist\windows\GymFitManager.exe</outfile>
+  <!-- JAR: el .exe no lo envuelve; lanza el JAR firmado que está a su lado -->
+  <jar>gymfit-manager.jar</jar>
+  <dontWrapJar>true</dontWrapJar>
+  <icon>..\icono\gymfit.ico</icon>
+  <errTitle>GymFit Manager</errTitle>
+  <cmdLine></cmdLine>
+  <chdir>.</chdir>
+  <priority>normal</priority>
+  <downloadUrl>https://adoptium.net/es/temurin/releases/?version=21</downloadUrl>
+  <supportUrl>https://github.com/lordo0174/gymfit-manager</supportUrl>
+  <stayAlive>false</stayAlive>
+  <restartOnCrash>false</restartOnCrash>
+  <manifest></manifest>
+
+  <!-- Pestaña Header: aplicación con ventana (GUI), sin consola -->
+  <headerType>gui</headerType>
+
+  <!-- Pestaña Single instance: una sola ventana de GymFit por equipo de recepción -->
+  <singleInstance>
+    <mutexName>GymFitManager-3</mutexName>
+    <windowTitle>GymFit Manager · Alta de socios</windowTitle>
+  </singleInstance>
+
+  <!-- Pestaña JRE -->
+  <jre>
+    <!-- Primero el runtime que instala el asistente (carpeta runtime junto al .exe);
+         si no está, JAVA_HOME y el PATH -->
+    <path>runtime;%JAVA_HOME%;%PATH%</path>
+    <requiresJdk>false</requiresJdk>
+    <requires64Bit>true</requires64Bit>
+    <!-- La app está compilada para Java 21 -->
+    <minVersion>21</minVersion>
+    <maxVersion></maxVersion>
+    <maxHeapSize>512</maxHeapSize>
+    <opt>-Dfile.encoding=UTF-8</opt>
+  </jre>
+
+  <!-- Pestaña Version Info: lo que se ve en Propiedades > Detalles del .exe -->
+  <versionInfo>
+    <fileVersion>3.0.0.0</fileVersion>
+    <txtFileVersion>3.0</txtFileVersion>
+    <fileDescription>GymFit Manager - Alta de socios</fileDescription>
+    <copyright>(c) 2026 Dorin Daniel Radulescu Toea - Licencia MIT</copyright>
+    <productVersion>3.0.0.0</productVersion>
+    <txtProductVersion>3.0</txtProductVersion>
+    <productName>GymFit Manager</productName>
+    <companyName>GymFit</companyName>
+    <internalName>GymFitManager</internalName>
+    <originalFilename>GymFitManager.exe</originalFilename>
+    <trademarks></trademarks>
+    <language>CASTILIAN_SPANISH</language>
+  </versionInfo>
+
+  <!-- Pestaña Messages: avisos en español -->
+  <messages>
+    <startupErr>No se ha podido iniciar GymFit Manager.</startupErr>
+    <jreNotFoundErr>GymFit Manager necesita Java 21 o superior (64 bits). ¿Quieres abrir la página de descarga?</jreNotFoundErr>
+    <jreVersionErr>GymFit Manager necesita Java 21 o superior.</jreVersionErr>
+    <launcherErr>No se ha podido lanzar Java. Reinstala GymFit Manager.</launcherErr>
+    <instanceAlreadyExistsMsg>GymFit Manager ya está abierto.</instanceAlreadyExistsMsg>
+  </messages>
+</launch4jConfig>
