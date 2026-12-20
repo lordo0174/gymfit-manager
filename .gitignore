@@ -1,0 +1,23 @@
+# Compilación
+target/
+out/
+
+# IntelliJ
+.idea/
+*.iml
+
+# Salidas del empaquetado que no van al repositorio:
+# el .exe, el runtime y el instalador se publican en GitHub Releases.
+# El JAR firmado (dist/gymfit-manager.jar) SÍ se sube.
+dist/windows/
+dist/*.exe
+dist/*.deb
+empaquetado/linux/construccion/
+
+# Firma: nunca subir el almacén de claves ni las contraseñas
+*.jks
+*.p12
+*.pfx
+*.keystore
+firma.properties
+*clave*.txt

@@ -1,0 +1,12 @@
+# Los ficheros de Linux tienen que tener saltos de línea LF aunque se clone en Windows
+*.sh                              text eol=lf
+mvnw                              text eol=lf
+empaquetado/linux/*               text eol=lf
+
+# Binarios
+*.jar     binary
+*.exe     binary
+*.ico     binary
+*.png     binary
+*.bmp     binary
+*.deb     binary
