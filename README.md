@@ -610,19 +610,3 @@ gymfit-manager/
 └── README.md
 ```
 
----
-
-## 9. Uso de IA
-
-Sí. He usado **Claude** (Claude Code, de Anthropic) como asistente durante la tarea:
-
-- para configurar el `pom.xml` (plugin maven-shade y perfil `multiplataforma`) y la clase `Launcher`;
-- para escribir los scripts de empaquetado (`crear-keystore.ps1`, `construir-windows.ps1`, `crear-deb.sh`,
-  `probar-deb.sh`), la configuración de Launch4j y el script de Inno Setup;
-- para generar el icono y las imágenes del asistente con un script de Python;
-- para generar y probar el paquete DEB en Docker;
-- para guardar las capturas (las de Launch4j, la app en Ubuntu y las del asistente mientras yo lo usaba) y para
-  redactar este README.
-
-En la prueba de Windows, yo acepté los avisos de administrador y fui pasando por el asistente de instalación y por la
-confirmación del desinstalador. He revisado el resultado antes de entregarlo.
