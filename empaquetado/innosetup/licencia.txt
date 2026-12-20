@@ -1,0 +1,35 @@
+﻿GYMFIT MANAGER 3.0 - CONTRATO DE LICENCIA
+=========================================
+
+Copyright (c) 2026 Dorin Daniel Radulescu Toea
+
+GymFit Manager se distribuye con la licencia MIT. Esta es una traducción
+informativa; el texto que vale legalmente es el original en inglés, que se
+instala junto al programa en el fichero LICENSE.txt.
+
+Por la presente se concede permiso, de forma gratuita, a cualquier persona
+que obtenga una copia de este software y de los ficheros de documentación
+asociados (el "Software"), para usar el Software sin restricciones, incluidos
+sin límite los derechos de usar, copiar, modificar, fusionar, publicar,
+distribuir, sublicenciar y/o vender copias del Software, y para permitir lo
+mismo a las personas a las que se les entregue el Software, con la siguiente
+condición:
+
+El aviso de copyright anterior y este aviso de permiso se incluirán en todas
+las copias o partes sustanciales del Software.
+
+EL SOFTWARE SE ENTREGA "TAL CUAL", SIN GARANTÍA DE NINGÚN TIPO, NI EXPRESA NI
+IMPLÍCITA, INCLUIDAS, ENTRE OTRAS, LAS GARANTÍAS DE COMERCIABILIDAD, IDONEIDAD
+PARA UN FIN DETERMINADO Y NO INFRACCIÓN. EN NINGÚN CASO LOS AUTORES O TITULARES
+DEL COPYRIGHT SERÁN RESPONSABLES DE NINGUNA RECLAMACIÓN, DAÑO U OTRA
+RESPONSABILIDAD, YA SEA EN UNA ACCIÓN CONTRACTUAL, EXTRACONTRACTUAL O DE OTRO
+TIPO, QUE SURJA DEL SOFTWARE O DE SU USO, O ESTÉ RELACIONADA CON ELLOS.
+
+-------------------------------------------------------------------------------
+Componentes de terceros incluidos
+-------------------------------------------------------------------------------
+- OpenJFX (JavaFX) 21: GPL v2 con "Classpath Exception".
+- Entorno de ejecución de Java (OpenJDK 21, Microsoft Build of OpenJDK):
+  GPL v2 con "Classpath Exception". Sus avisos legales están en la
+  carpeta runtime\legal.
+- Iconos de la interfaz: Material Icons de Google (licencia Apache 2.0).
